@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { useAssessment } from './context/AssessmentContext';
 import Home from './pages/Home';
 import Guide from './pages/Guide';
@@ -45,5 +46,5 @@ export default function App() {
     {route === '/results' && <Results restart={start} home={() => navigate('/')} />}
     {route === '/about' && <About />}
     {route === 'missing' && <div className="reading empty"><h1>பக்கம் கிடைக்கவில்லை</h1><button className="button" onClick={() => navigate('/')}>முகப்புக்குச் செல்</button></div>}
-  </main><footer className="site-footer"><div><span className="footer-brand">Maa Care</span><p>அக்கறையுடன், உங்கள் நலனுக்காக.</p></div><p className="reference" lang="en">{reference}</p></footer></>;
+  </main><footer className="site-footer"><div><span className="footer-brand">Maa Care</span><p>அக்கறையுடன், உங்கள் நலனுக்காக.</p></div><p className="reference" lang="en">{reference}</p></footer><Analytics /></>;
 }
